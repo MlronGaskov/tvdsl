@@ -1,0 +1,20 @@
+increment(x:int) returns r:int ensures r == x + 1 {
+    r = x + 1;
+}
+
+absolute(x:int) returns r:int ensures r >= 0 and (r == x or r == -x) {
+    if (x < 0) {
+        r = -x;
+    } else {
+        r = x;
+    }
+}
+
+sumToN(n:int) requires n >= 0 returns r:int ensures 2 * r == n * (n + 1) uses i:int {
+    r = 0;
+    i = 0;
+    while (i < n) invariant i >= 0 and i <= n and 2 * r == i * (i + 1) {
+        r = r + i + 1;
+        i = i + 1;
+    }
+}
