@@ -1,4 +1,4 @@
 main(a:int) returns r:int {
-    r = a * 1 + 0;
+    r = a * 1 / 1 - 0 + 0;
     a = a + 1;
 }
