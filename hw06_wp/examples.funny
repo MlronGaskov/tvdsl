@@ -1,20 +1,20 @@
-increment(x:int) returns r:int ensures r == x + 1 {
-    r = x + 1;
+square(x:int) returns r:int ensures r >= 0 and r == x * x {
+    r = x * x;
 }
 
-absolute(x:int) returns r:int ensures r >= 0 and (r == x or r == -x) {
-    if (x < 0) {
-        r = -x;
+isPositive(x:int) returns r:int ensures (x > 0 and r == 1) or (x <= 0 and r == 0) {
+    if (x > 0) {
+        r = 1;
     } else {
-        r = x;
+        r = 0;
     }
 }
 
-sumToN(n:int) requires n >= 0 returns r:int ensures 2 * r == n * (n + 1) uses i:int {
+halfFloor(n:int) requires n >= 0 returns r:int ensures 2 * r <= n and n < 2 * (r + 1) uses left:int {
     r = 0;
-    i = 0;
-    while (i < n) invariant i >= 0 and i <= n and 2 * r == i * (i + 1) {
-        r = r + i + 1;
-        i = i + 1;
+    left = n;
+    while (left >= 2) invariant r >= 0 and left >= 0 and n == 2 * r + left {
+        left = left - 2;
+        r = r + 1;
     }
 }

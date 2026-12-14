@@ -1,12 +1,12 @@
 # HW6. Логика Хоара и слабые предусловия
 
-- `examples.funny` - функции (`increment`, `absolute`, `sumToN`).
+- `examples.funny` - функции (`square`, `isPositive`, `halfFloor`).
 - `proofs.md` - ручные вычисления `wp`, доказательства и связь с VC-генератором проекта.
 
 Проверка синтаксиса и типов из корня `tvdsl`:
 
 ```bash
-python -m hw03_types.main hw06_hoare/examples.funny
+python -m hw03_types.main hw06_wp/examples.funny
 ```
 
 Доказательства выполнены для математических целых. При исполнении на JVM возможны 32-битные переполнения, которые отдельно не доказываются.
