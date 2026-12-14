@@ -1,0 +1,8 @@
+pair(n:int) returns a:int, b:int {
+    a = n + 1;
+    b = n * 2;
+}
+main(n:int) returns r:int uses a:int, b:int {
+    a, b = pair(n);
+    r = a + b;
+}

@@ -1,0 +1,5 @@
+main(n:int) requires n >= 0 returns r:int ensures r >= 0 {
+    assume n < 10;
+    r = n + 1;
+    assert r < 10;
+}

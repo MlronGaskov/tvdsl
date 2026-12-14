@@ -1,0 +1,4 @@
+main(a:int[]) returns r:int {
+    a[0] = 42;
+    r = 0;
+}
